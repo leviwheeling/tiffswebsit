@@ -1,0 +1,139 @@
+@font-face {
+  font-family: 'DM Serif Text';
+  src: url('../fonts/dm-serif-text.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Source Sans 3';
+  src: url('../fonts/source-sans-3.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
+:root {
+  --cream: #fff0d6;
+  --ink: #29251f;
+  --muted: #5d574d;
+  --sky: #90d5ff;
+  --line: #c8bfaf;
+  --serif: 'DM Serif Text', Georgia, serif;
+  --sans: 'Source Sans 3', 'Segoe UI', sans-serif;
+}
+html {scroll-behavior: auto}
+body {margin: 0; min-height: 100vh; background: linear-gradient(158deg, #90d5ff 0%, #e5f4ff 36%, #d4edff 65%, #b7dcf4 100%); color: var(--ink); font: 400 1.0625rem/1.5 var(--sans); animation: none}
+body, main {min-width: 0}
+.wrap {width: min(100% - 2.5rem, 73rem); margin-inline: auto}
+::selection {background: var(--sky); color: var(--ink)}
+a, button, summary {-webkit-tap-highlight-color: rgba(144,213,255,.5)}
+:focus-visible {outline: 3px solid #235c78; outline-offset: 3px; box-shadow: none}
+.skip {position: absolute; z-index: 50; top: -8em; left: 1rem; padding: .65em 1em; background: var(--sky)}
+.skip:focus {top: .5rem}
+.masthead {border-bottom: 1px solid var(--line); position: relative; z-index: 5; background: transparent}
+.header-row, .brand, .desktop-nav, .office-phone, .menu summary, .primary-button, .quick-links {display: flex; align-items: center}
+.header-row {min-height: 5rem; gap: 1.75rem}
+.brand, .footer-brand {font: 400 1.4rem/1.1 var(--serif); letter-spacing: -.045em}
+.brand {gap: .55rem; white-space: nowrap}
+.brand img {width: 26px; height: auto}
+.desktop-nav {margin-left: auto; gap: clamp(.8rem, 1.8vw, 1.6rem)}
+.desktop-nav a, .office-phone, .menu summary {font-size: .98rem; font-weight: 600; min-height: 44px; align-content: center}
+:is(.masthead, .practice-footer, .quick-links) a:hover, .text-link:hover, .doctor a:hover {text-decoration: underline; text-underline-offset: .24em}
+.desktop-nav [aria-current] {text-decoration: underline; text-underline-offset: .32em}
+.office-phone {white-space: nowrap}
+.menu {position: relative}
+.menu summary {gap: .4rem; cursor: pointer; list-style: none}
+.menu summary::-webkit-details-marker {display: none}
+.menu nav {position: absolute; z-index: 1; top: 100%; right: 0; background: var(--cream); border: 1px solid var(--line); padding: .5rem; width: 15rem; max-height: 72vh; overflow: auto; box-shadow: 0 12px 24px #30281717}
+.menu nav a {display: block; padding: .58rem .8rem; min-height: 44px}
+.menu nav a:hover {background: #f0e8d9}
+.welcome {display: grid; grid-template-columns: minmax(0,1.6fr) minmax(0,1fr); align-items: center; gap: clamp(2rem, 7vw, 6rem); padding: clamp(3rem, 6.5vw, 6rem) 0}
+.place {font-size: .83rem; font-weight: 650; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: 1.1rem}
+.welcome h1 {font: 400 clamp(4.1rem, 7.4vw, 7rem)/.95 var(--serif); letter-spacing: -.058em}
+.smile-line {width: fit-content; line-height: 1}
+.welcome-note {font-size: clamp(1.15rem, 1.7vw, 1.4rem); max-width: 29rem; color: var(--muted); margin: .35rem 0 1.5rem}
+.primary-button {display: inline-flex; justify-content: space-between; min-height: 48px; gap: 1.25rem; background: var(--sky); color: var(--ink); padding: .73rem 1.15rem; font-weight: 650; border-radius: 3px}
+.primary-button:hover {box-shadow: inset 0 -2px 0 #35627b}
+.quick-links {flex-wrap: wrap; gap: 0 1.2rem; margin-top: .45rem}
+.quick-links a, .text-link, .doctor a {display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; font-weight: 600; text-decoration: underline; text-underline-offset: .23em; text-decoration-color: var(--line)}
+.doctor {justify-self: center; width: min(100%, 19rem); margin: 0}
+.doctor img {width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center; border-radius: 2px}
+.doctor figcaption {margin-top: .8rem}
+.doctor strong {font: 400 1.42rem/1.25 var(--serif)}
+.doctor p {display: none}
+.doctor a {display: flex; width: fit-content; min-height: 44px; font-size: 1rem}
+.home-band {display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.2fr); gap: clamp(2rem, 8vw, 7rem); border-top: 1px solid var(--ink); padding: clamp(2.3rem, 5.5vw, 4.7rem) 0}
+.band-intro h2 {font: 400 clamp(2.4rem, 4.2vw, 4rem)/1.04 var(--serif); letter-spacing: -.045em}
+.band-intro p {color: var(--muted); margin: .85rem 0 .3rem; max-width: 24rem}
+.article-index a, .visit-list a {display: flex; align-items: center; justify-content: space-between; gap: 1rem; border-bottom: 1px solid var(--line); padding: 1rem 0; font: 400 clamp(1.35rem, 1.9vw, 1.8rem)/1.2 var(--serif)}
+.article-index a:first-child, .visit-list a:first-child {padding-top: .25rem}
+.article-index a:hover, .visit-list a:hover {text-decoration: underline; text-decoration-color: #649cba; text-underline-offset: .18em}
+.article-index small {display: block; font: 600 .83rem/1.4 var(--sans); color: var(--muted); margin-bottom: .28rem}
+.margin-clue {display: flex; justify-content: flex-end}
+.practice-footer {background: transparent; border-top: 1px solid var(--line); padding: 3.5rem 0 1rem}
+.footer-grid {display: grid; grid-template-columns: 1.35fr 1fr 1fr; gap: 2rem; padding-bottom: 2.5rem}
+.footer-brand {font-size: 1.65rem}
+.practice-footer address, .footer-grid h2 {margin: .8rem 0; font-style: normal}
+.footer-grid h2 {margin-top: 0; font: 400 1.4rem var(--serif)}
+.footer-grid nav a {display: block; width: fit-content}
+.footer-bottom {display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .65rem; border-top: 1px solid var(--line); padding: 1rem 0; font-size: .95rem}
+.footer-bottom nav {display: flex; gap: 0 1rem; flex-wrap: wrap}
+@media(max-width: 65rem) {
+  .desktop-nav {display: none}
+  .office-phone {margin-left: auto}
+}
+@media(max-width: 44rem) {
+  .wrap {width: min(100% - 2.25rem, 34rem)}
+  .header-row {min-height: 3.8rem; gap: .5rem; justify-content: space-between}
+  .brand {font-size: 1.13rem; gap: .4rem}
+  .brand img {width: 22px}
+  .office-phone {display: none}
+  .welcome {display: block; padding: 2.1rem 0 1.85rem}
+  .place {margin-bottom: .75rem; font-size: .75rem}
+  .welcome h1 {font-size: clamp(3.35rem, 13vw, 4.85rem)}
+  .welcome-note {font-size: 1.12rem; margin-bottom: 1.1rem}
+  .quick-links {gap: 0 1rem; font-size: 1rem}
+  .doctor {display: grid; grid-template-columns: minmax(0, 30%) 1fr; align-items: center; gap: 1rem; width: 100%; margin-top: 1.25rem; padding-top: 1.3rem; border-top: 1px solid var(--line)}
+  .doctor figcaption {margin: 0}
+  .doctor strong {font-size: 1.22rem}
+  .doctor p {display: block; font-size: .96rem; line-height: 1.35; color: var(--muted); margin-top: .3rem}
+  .home-band {grid-template-columns: 1fr; gap: 1.25rem; padding: 2rem 0}
+  .footer-grid {grid-template-columns: 1fr; gap: 1.5rem}
+  .practice-footer a {display: inline-flex; min-height: 44px; align-items: center}
+  .footer-grid nav a {display: flex}
+}
+.patient-voices {border-top: 1px solid var(--line); padding: 1rem 0}
+.patient-voices summary {cursor: pointer; padding: .65rem 0; font-weight: 600}
+.patient-voices > div {display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); padding: 1rem 0}
+.patient-voices figcaption {color: var(--muted); margin-top: .75rem}
+
+/* A portrait print and a note from the front desk give each section its own shape. */
+.welcome h1 {font-size: clamp(3.5rem, 6.6vw, 6rem)}
+.welcome .doctor {position: relative; padding: 12px 12px 8px; background: var(--cream); box-shadow: 0 2px 7px #44351a24; transform: rotate(1deg)}
+.welcome .doctor::before {content: ''; position: absolute; left: 37%; top: -8px; width: 27%; height: 19px; background: #90d5ffc9; transform: rotate(-4deg); pointer-events: none}
+.welcome .doctor figcaption {padding-inline: 4px}
+.welcome .doctor p {display: block; font-size: .98rem; line-height: 1.4; color: var(--muted); margin-top: .35rem}
+.questions .article-index a {justify-content: start; font-size: clamp(1.35rem, 2.25vw, 2rem); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .19em; text-decoration-color: #b5ab99}
+.questions .article-index a:hover {text-decoration-color: var(--ink)}
+.front-desk {display: grid; grid-template-columns: 1.2fr 1fr; gap: 3rem; align-items: center; padding: clamp(1.3rem,4vw,3rem); background: #e5f4ffb3; margin: 0 0 2rem}
+.front-desk h2 {font: 400 clamp(2rem,4vw,3.5rem)/1.05 var(--serif); letter-spacing: -.045em}
+.front-desk p {max-width: 32rem; color: var(--muted); margin-top: .75rem}
+.front-desk a {color: var(--ink); text-decoration: underline; text-underline-offset: .2em}
+.front-desk nav {display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .55rem 1.2rem}
+.front-desk nav a {display: flex; align-items: center; min-height: 44px; font-weight: 600}
+@media(max-width: 44rem) {
+  .welcome h1 {font-size: clamp(2.8rem,10.8vw,4.4rem)}
+  .welcome .doctor {padding: 12px; border: none; transform: none}
+  .welcome .doctor::before {width: 50px; height: 14px; left: 12%; top: -5px}
+  .welcome .doctor figcaption {padding: 0}
+  .front-desk {grid-template-columns: 1fr; gap: .25rem}
+}
+
+.mobile-visit {display:none}
+body:has(.edu-article) {background:linear-gradient(150deg,#b7dcf4,#e5f4ff 20%,#edf8ff 58%,#b7dcf4)}
+@media(max-width:44rem) {
+  body {padding-bottom:calc(52px + env(safe-area-inset-bottom))}
+  html {scroll-padding-bottom:calc(60px + env(safe-area-inset-bottom))}
+  .mobile-visit {display:flex; position:fixed; bottom:0; inset-inline:0; z-index:6; padding-bottom:env(safe-area-inset-bottom); background:#c9e8fc; border-top:1px solid #829cac}
+  .mobile-visit a {display:grid; place-items:center; flex:1; min-height:51px; font-weight:650}
+  .mobile-visit a + a {border-left:1px solid #9db4c0}
+  body:has(form :focus, .payment-example :focus, dialog[open]) .mobile-visit {display:none}
+}

@@ -1,128 +1,16 @@
 {% extends 'base.html' %}
-
+{% from 'practice_details.html' import office_hours, call_button %}
 {% block title %}Pay A Bill – Duncan Family Dentistry{% endblock %}
-
 {% block content %}
-<!-- ═══════════════════════════════════════════════════════════════════════════
-     HERO SECTION
-     ═══════════════════════════════════════════════════════════════════════════ -->
-<section class="relative py-16 overflow-hidden">
-  <div class="absolute inset-0">
-    <div class="absolute top-20 -left-40 w-80 h-80 bg-mint-500/10 rounded-full blur-3xl"></div>
-    <div class="absolute bottom-20 -right-40 w-80 h-80 bg-brand-500/10 rounded-full blur-3xl"></div>
-  </div>
-  
-  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-    <span class="reveal badge badge-mint mb-4">Billing Assistance</span>
-    <h1 class="reveal font-display text-5xl sm:text-6xl lg:text-7xl font-bold text-white mb-6">
-      Pay Your <span class="text-gradient-coral">Bill</span>
-    </h1>
-    <p class="reveal text-xl text-white/70 max-w-2xl mx-auto">
-      Call our office for help with your bill or payment options
-    </p>
-  </div>
-</section>
-
-<!-- ═══════════════════════════════════════════════════════════════════════════
-     BILLING FEATURES
-     ═══════════════════════════════════════════════════════════════════════════ -->
-<section class="py-12">
-  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="reveal card-premium p-8">
-      <div class="grid sm:grid-cols-3 gap-6 text-center">
-        <div class="flex flex-col items-center">
-          <div class="w-12 h-12 rounded-xl bg-mint-500/10 flex items-center justify-center mb-3">
-            <svg aria-hidden="true" focusable="false" class="w-6 h-6 text-mint-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
-          </svg>
-          </div>
-          <span class="text-white font-medium">Personal Assistance</span>
-          <span class="text-white/70 text-sm">Speak with our team</span>
-        </div>
-        <div class="flex flex-col items-center">
-          <div class="w-12 h-12 rounded-xl bg-coral-500/10 flex items-center justify-center mb-3">
-            <svg aria-hidden="true" focusable="false" class="w-6 h-6 text-coral-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
-          </svg>
-          </div>
-          <span class="text-white font-medium">Billing Questions</span>
-          <span class="text-white/70 text-sm">Review your account</span>
-        </div>
-        <div class="flex flex-col items-center">
-          <div class="w-12 h-12 rounded-xl bg-brand-500/10 flex items-center justify-center mb-3">
-            <svg aria-hidden="true" focusable="false" class="w-6 h-6 text-brand-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
-          </svg>
-          </div>
-          <span class="text-white font-medium">Payment Options</span>
-          <span class="text-white/70 text-sm">Find what works for you</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══════════════════════════════════════════════════════════════════════════
-     PAYMENT CONTACT
-     ═══════════════════════════════════════════════════════════════════════════ -->
-<section class="py-16">
-  <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="reveal card-premium p-12 text-center">
-      <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-coral-500/20 to-coral-500/10 flex items-center justify-center mx-auto mb-8">
-        <svg aria-hidden="true" focusable="false" class="w-10 h-10 text-coral-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/>
-        </svg>
-      </div>
-      
-      <h2 class="font-display text-3xl font-bold text-white mb-4">Call About Your Bill</h2>
-      <p class="text-white/70 mb-8">
-        Please call our office for billing assistance and available payment options.
-      </p>
-      
-      <a href="tel:+16062370073" class="btn-premium text-lg inline-flex">
-        <svg aria-hidden="true" focusable="false" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/>
-              </svg>
-              <span>(606) 237-0073</span>
-      </a>
-      
-      <p class="text-white/70 text-sm mt-6">
-        Our staff will be happy to assist you during office hours.
-      </p>
-    </div>
-  </div>
-</section>
-
-<!-- ═══════════════════════════════════════════════════════════════════════════
-     HELP SECTION
-     ═══════════════════════════════════════════════════════════════════════════ -->
-<section class="py-24 relative overflow-hidden">
-  <div class="absolute inset-0 glass-dark"></div>
-  <div class="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent"></div>
-  
-  <div class="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-    <div class="reveal card-premium p-10">
-      <div class="w-16 h-16 rounded-2xl bg-brand-500/10 flex items-center justify-center mx-auto mb-6">
-        <svg aria-hidden="true" focusable="false" class="w-8 h-8 text-brand-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
-        </svg>
-      </div>
-      <h2 class="font-display text-3xl font-bold text-white mb-4">Need Help with Your Bill?</h2>
-      <p class="text-white/70 mb-8 max-w-xl mx-auto">
-        If you have questions about your bill or need to discuss payment options, our friendly staff is here to help.
-      </p>
-      <div class="flex flex-col sm:flex-row gap-4 justify-center">
-        <a href="tel:+16062370073" class="btn-premium">
-          <svg aria-hidden="true" focusable="false" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
-          </svg>
-          <span>(606) 237-0073</span>
-        </a>
-        <a href="/contact" class="btn-outline-premium">
-          <span>Contact Us</span>
-        </a>
-      </div>
-    </div>
-  </div>
-</section>
+<div class="inner-page">
+  <header class="inner-head">
+    <h1>Pay your bill</h1>
+    <p>If a line on your statement looks unfamiliar, have it handy when you call. We can go through it with you, check your balance, or take a payment by phone.</p>
+  </header>
+<div class="inner-actions">{{ call_button() }} <a class="inner-link" href="/contact">Contact the office</a></div>
+  <section class="inner-section inner-split">
+    <div><h2>Billing hours</h2>{{ office_hours() }}</div>
+    <div><h2>Payment options</h2><p>Find insurance information or explore financing before your next visit.</p><div class="inner-actions"><a class="inner-link" href="/insurance">Insurance</a><a class="inner-link" href="/financing">Financing</a></div></div>
+  </section>
+</div>
 {% endblock %}

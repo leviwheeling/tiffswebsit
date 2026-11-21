@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block title %}{{ article.title }} | Duncan Family Dentistry{% endblock %}
+{% block head_extra %}<link rel="stylesheet" href="/static/assets/education.css">{% endblock %}
+{% block content %}
+<article class="edu-page edu-article wrap">
+  <nav class="edu-back" aria-label="Breadcrumb"><a href="/education">Patient education</a><span aria-hidden="true">/</span><a href="/education?topic={{ article.topic }}">{{ topic_label }}</a></nav>
+  <header class="edu-heading">
+    <h1>{{ article.title }}</h1>
+    {% if reviewed %}<p class="edu-meta">Reviewed by {{ article.review.reviewer }} on <time datetime="{{ reviewed.isoformat() }}">{{ reviewed.strftime('%B %d, %Y') }}</time></p>{% endif %}
+    {% if preview %}<p class="edu-meta">Practice review copy · Awaiting clinical review</p>{% endif %}
+  </header>
+  {% if reviewed or preview %}
+    <p class="edu-lead">{{ article.lead }}</p>
+    {% for section in article.sections %}
+    <section class="edu-text"><h2>{{ section.heading }}</h2><p>{{ section.body }}</p></section>
+    {% endfor %}
+  {% else %}
+    <p class="edu-lead">{{ article.resource_intro }}</p>
+  {% endif %}
+  {% if article.visit_question %}
+  <aside class="visit-question"><h2>A question to take with you</h2><p>“{{ article.visit_question }}”</p></aside>
+  {% endif %}
+  <section class="edu-sources">
+    <h2>{% if reviewed or preview %}Sources{% else %}Patient resources{% endif %}</h2>
+    <ul>{% for source in article.sources %}<li><a href="{{ source.url }}">{{ source.label }}</a></li>{% endfor %}</ul>
+  </section>
+  <nav class="edu-actions" aria-label="Practice information">
+    {% if article.topic == 'dental-treatment' %}<a href="/services">Explore our dental services</a>
+    {% elif article.topic == 'visits-and-aftercare' %}<a href="/new-patients">New patient forms</a>
+    {% elif article.topic != 'common-concerns' %}<a href="/schedule">Request an appointment</a>{% endif %}
+    <a href="tel:+16062370073">Call (606) 237-0073</a>
+  </nav>
+  <aside class="edu-related"><h2>What else is on your mind?</h2><ul class="edu-list">{% for item in related %}<li><a href="/education/{{ item.slug }}">{{ item.title }}</a></li>{% endfor %}</ul></aside>
+</article>
+{% endblock %}

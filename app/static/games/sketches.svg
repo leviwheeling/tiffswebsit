@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="mirror" viewBox="0 0 48 48">
+    <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+      <ellipse cx="29" cy="13" rx="9" ry="10" transform="rotate(31 29 13)" fill="#d4edff"/>
+      <path d="m24 21-3 6m-2-1 4 2-9 16c-.7 1.4-4.7-.8-4-2zM27 10l3-3m-3 8 7-7"/>
+    </g>
+  </symbol>
+  <symbol id="brush" viewBox="0 0 48 48">
+    <g transform="rotate(34 24 24)" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M23 4h4v16c0 5-1 8-1 12l1 9c0 4-6 4-6 0l1-13 1-8z" fill="#d4edff"/>
+      <path d="M16 5h7m-7 3h7m-7 3h7m-7 3h7m-7 3h7" fill="none"/>
+    </g>
+  </symbol>
+  <symbol id="molar" viewBox="0 0 48 48">
+    <g stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9 12c4-7 9-5 15-3 7-3 12-4 16 3 3 6-2 13-3 18-1 6-3 12-6 12-4 0-3-13-7-13s-3 13-7 13c-3 0-6-8-7-15-1-6-4-10-1-15Z" fill="#fffaf1"/>
+      <path d="M15 13c3-3 6 0 9 1 2 1 5-1 7-2" fill="none"/>
+    </g>
+  </symbol>
+  <symbol id="probe" viewBox="0 0 48 48">
+    <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+      <path d="m18 27 8-13-1-6 7-5m-5 3 2 2m-5 1 2 1"/>
+      <path d="m16 25 5 3-10 16-5-3z" fill="#d4edff"/>
+    </g>
+  </symbol>
+</svg>

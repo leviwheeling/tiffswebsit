@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% from 'game_clues.html' import clue %}
+{% block title %}{{ topics[topic] }} | Patient education | Duncan Family Dentistry{% endblock %}
+{% block head_extra %}<link rel="stylesheet" href="/static/assets/education.css">{% endblock %}
+{% block content %}
+<section class="edu-page wrap">
+  <header class="edu-heading edu-library-head"><div>
+    <h1>Questions from the chair</h1>
+    <p>Sometimes the question comes to you after you’ve left Mall Road. Pick a topic below, or jot down a question to bring up when you see us.</p>
+    </div>
+  </header>
+  <nav aria-label="Education topics" class="edu-topics">
+    {% set situations = {'everyday-care': 'I’m looking after my teeth', 'kids-and-families': 'I’m bringing my child', 'common-concerns': 'Something is bothering me', 'dental-treatment': 'I’m preparing for treatment', 'visits-and-aftercare': 'I have a visit or aftercare question'} %}
+    {% for key in topics %}
+    <a href="/education?topic={{ key }}" {% if key == topic %}aria-current="page"{% endif %}>{{ situations[key] }}</a>
+    {% endfor %}
+  </nav>
+  <section aria-labelledby="topic-heading" class="edu-topic">
+    <header class="edu-topic-heading">
+      <h2 id="topic-heading">{{ topics[topic] }}</h2>
+      {% if topic == 'everyday-care' %}{{ clue('brush', 'brush') }}
+      {% elif topic == 'kids-and-families' %}{{ clue('molar', 'molar') }}
+      {% elif topic == 'dental-treatment' %}{{ clue('match', 'mirror') }}{% endif %}
+    </header>
+    <ul class="edu-list">
+      {% for article in articles %}
+      <li><a href="/education/{{ article.slug }}">{{ article.title }}</a></li>
+      {% endfor %}
+    </ul>
+  </section>
+</section>
+{% endblock %}

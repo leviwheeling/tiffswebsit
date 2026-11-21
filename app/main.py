@@ -5,6 +5,8 @@ from fastapi.templating import Jinja2Templates
 from datetime import datetime
 import logging
 
+from app.education import ARTICLES, register_education
+
 # ── LOGGING ──────────────────────────────────────────────────────────────────
 logging.basicConfig(level=logging.INFO, format="%(levelname)s - %(message)s")
 
@@ -15,6 +17,8 @@ app.mount("/static", StaticFiles(directory="app/static"), name="static")
 
 templates = Jinja2Templates(directory="app/templates")
 templates.env.globals["now"] = datetime.now     # enables {{ now().year }}
+
+register_education(app, templates)
 
 # ── PAGE ROUTES ──────────────────────────────────────────────────────────────
 @app.get("/", include_in_schema=False)
@@ -81,8 +85,10 @@ async def sitemap_xml(request: Request):
     urls = [
         "/", "/about", "/services", "/insurance", "/new-patients", "/schedule", "/pay-bill",
         "/careers", "/location", "/contact", "/privacy", "/accessibility", "/thanks", "/financing",
-        "/static/forms/new-patient-packet.pdf",
-        "/static/forms/hipaa-notice.pdf",
+        "/education",
+        *[f"/education/{slug}" for slug in ARTICLES],
+        "/static/forms/Newpatientpacket.pdf",
+        "/static/forms/HIPAA_notice.pdf",
     ]
     xml = (
         '<?xml version="1.0" encoding="UTF-8"?>\n'

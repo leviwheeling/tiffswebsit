@@ -1,0 +1,20 @@
+{% macro office_hours() %}
+<dl class="office-hours">
+  <div><dt>Monday–Thursday</dt><dd>8:30 am–5 pm</dd></div>
+  <div><dt>Friday · hygiene only</dt><dd>8:30 am–3 pm</dd></div>
+  <div><dt>Saturday and Sunday</dt><dd>Closed</dd></div>
+</dl>
+{% endmacro %}
+
+{% macro map_frame() %}
+<iframe class="office-map" loading="lazy" title="Map to Duncan Family Dentistry" allowfullscreen
+  src="https://maps.google.com/maps?q=79%20Mall%20Rd%20Ste%20B%20South%20Williamson%20KY%2041503&amp;t=&amp;z=15&amp;ie=UTF8&amp;iwloc=&amp;output=embed"></iframe>
+{% endmacro %}
+
+{% macro office_address() %}
+<address>79 Mall Road, Suite B<br>South Williamson, KY 41503</address>
+{% endmacro %}
+
+{% macro call_button() %}
+<a class="inner-button" href="tel:+16062370073">Call (606) 237-0073</a>
+{% endmacro %}
