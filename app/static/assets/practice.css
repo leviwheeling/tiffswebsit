@@ -30,12 +30,12 @@ a, button, summary {-webkit-tap-highlight-color: rgba(144,213,255,.5)}
 .skip:focus {top: .5rem}
 .masthead {border-bottom: 1px solid var(--line); position: relative; z-index: 5; background: transparent}
 .header-row, .brand, .desktop-nav, .office-phone, .menu summary, .primary-button, .quick-links {display: flex; align-items: center}
-.header-row {min-height: 5rem; gap: 1.75rem}
+.header-row {min-height: 5rem; gap: 1.75rem; font-size: 1.125rem}
 .brand, .footer-brand {font: 400 1.4rem/1.1 var(--serif); letter-spacing: -.045em}
 .brand {gap: .55rem; white-space: nowrap}
 .brand img {width: 26px; height: auto}
 .desktop-nav {margin-left: auto; gap: clamp(.8rem, 1.8vw, 1.6rem)}
-.desktop-nav a, .office-phone, .menu summary {font-size: .98rem; font-weight: 600; min-height: 44px; align-content: center}
+.desktop-nav a, .office-phone, .menu summary {font-weight: 600; min-height: 44px; align-content: center}
 :is(.masthead, .practice-footer, .quick-links) a:hover, .text-link:hover, .doctor a:hover {text-decoration: underline; text-underline-offset: .24em}
 .desktop-nav [aria-current] {text-decoration: underline; text-underline-offset: .32em}
 .office-phone {white-space: nowrap}
